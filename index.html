@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Y2K AR Experience</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  </head>
+  <body>
+
+    <div id="overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; background: #000; display: flex; justify-content: center; align-items: center; color: #fff; cursor: pointer; font-family: sans-serif;">
+      <div style="text-align: center;">
+        <h1 style="font-size: 24px; margin-bottom: 20px;">Y2K AR World</h1>
+        <p>点击屏幕开启体验</p>
+      </div>
+    </div>
+
+    <audio id="bgm" src="./bgm.ogg" loop></audio>
+
+    <a-scene 
+      mindar-image="imageTargetSrc: ./y2k-target.mind; autoStart: true; uiLoading: yes; uiError: yes; uiScanning: yes;" 
+      color-space="sRGB" 
+      renderer="colorManagement: true, physicallyCorrectLights" 
+      vr-mode-ui="enabled: false" 
+      device-orientation-permission-ui="enabled: false">
+      
+      <a-assets>
+        <a-asset-item id="myModel" src="./model.glb"></a-asset-item>
+      </a-assets>
+
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <a-entity mindar-image-target="targetIndex: 0">
+        
+        <a-gltf-model 
+          src="#myModel" 
+          position="0 0 0" 
+          scale="1 1 1"
+          animation__rotate="property: rotation; to: 0 360 0; loop: true; dur: 5000; easing: linear"
+          animation__jump="property: position; to: 0 0.6 0; dir: alternate; loop: true; dur: 1000; easing: easeInOutSine">
+        </a-gltf-model>
+
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 4000; easing: linear">
+          
+          <a-entity rotation="0 0 0">
+            <a-octahedron position="0.8 0.5 0" radius="0.08" color="#FFD700" animation="property: position; to: 0.8 1 0; dir: alternate; loop: true; dur: 500; easing: easeInOutSine"></a-octahedron>
+          </a-entity>
+          <a-entity rotation="0 90 0">
+            <a-octahedron position="0.8 0.5 0" radius="0.08" color="#FF69B4" animation="property: position; to: 0.8 0.6 0; dir: alternate; loop: true; dur: 500; easing: easeInOutSine"></a-octahedron>
+          </a-entity>
+          <a-entity rotation="0 180 0">
+            <a-octahedron position="0.8 0.5 0" radius="0.08" color="#00FFFF" animation="property: position; to: 0.8 1 0; dir: alternate; loop: true; dur: 500; easing: easeInOutSine"></a-octahedron>
+          </a-entity>
+          <a-entity rotation="0 270 0">
+            <a-octahedron position="0.8 0.5 0" radius="0.08" color="#00FF00" animation="property: position; to: 0.8 0.6 0; dir: alternate; loop: true; dur: 500; easing: easeInOutSine"></a-octahedron>
+          </a-entity>
+          
+        </a-entity>
+        
+      </a-entity>
+
+      <a-entity light="type: ambient; intensity: 1.0;"></a-entity>
+      <a-entity light="type: directional; intensity: 0.6; position: 1 1 1;"></a-entity>
+      
+    </a-scene>
+
+    <script>
+      const overlay = document.getElementById('overlay');
+      const bgm = document.getElementById('bgm');
+      
+      overlay.addEventListener('click', () => {
+        overlay.style.display = 'none'; // 隐藏遮罩
+        bgm.play();                     // 启动音乐
+      });
+    </script>
+  </body>
+</html>
